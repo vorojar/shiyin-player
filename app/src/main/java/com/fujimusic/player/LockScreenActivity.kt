@@ -1,6 +1,11 @@
 package com.fujimusic.player
 
+import android.app.KeyguardManager
+import android.content.BroadcastReceiver
 import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.graphics.BitmapFactory
 import android.os.Build
 import android.os.Bundle
@@ -94,6 +99,13 @@ import kotlin.math.roundToInt
 
 class LockScreenActivity : ComponentActivity() {
 
+    companion object {
+        @Volatile
+        var isVisible: Boolean = false
+    }
+
+    private var unlockReceiver: BroadcastReceiver? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -109,12 +121,66 @@ class LockScreenActivity : ComponentActivity() {
             navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
         )
 
+        // Automatically finish when user unlocks via fingerprint/face/PIN so next lock always re-launches cleanly
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(context: Context?, intent: Intent?) {
+                if (intent?.action == Intent.ACTION_USER_PRESENT) {
+                    finish()
+                }
+            }
+        }
+        unlockReceiver = receiver
+        ContextCompat.registerReceiver(
+            this,
+            receiver,
+            IntentFilter(Intent.ACTION_USER_PRESENT),
+            ContextCompat.RECEIVER_EXPORTED
+        )
+
         setContent {
             FujiMusicTheme {
                 LockScreenPlayerContent(
-                    onUnlockDismiss = { finish() }
+                    onUnlockDismiss = { dismissLockScreen() }
                 )
             }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        isVisible = true
+        val km = getSystemService(KeyguardManager::class.java)
+        if (km != null && !km.isKeyguardLocked) {
+            finish()
+        }
+    }
+
+    override fun onPause() {
+        isVisible = false
+        super.onPause()
+    }
+
+    override fun onDestroy() {
+        isVisible = false
+        unlockReceiver?.let { runCatching { unregisterReceiver(it) } }
+        unlockReceiver = null
+        super.onDestroy()
+    }
+
+    private fun dismissLockScreen() {
+        val km = getSystemService(KeyguardManager::class.java)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && km != null && km.isKeyguardLocked) {
+            km.requestDismissKeyguard(this, object : KeyguardManager.KeyguardDismissCallback() {
+                override fun onDismissSucceeded() {
+                    finish()
+                }
+
+                override fun onDismissError() {
+                    finish()
+                }
+            })
+        } else {
+            finish()
         }
     }
 }

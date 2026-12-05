@@ -224,6 +224,7 @@ private fun FujiMusicApp(
                             .onFailure { runCatching { context.startActivity(fallback) } }
                     },
                     onOpenNowPlaying = { showNowPlaying = true },
+                    onTogglePlayPause = viewModel::togglePlayPause,
                     onClearLibrary = viewModel::clearLibrary
                 )
             }
@@ -234,7 +235,15 @@ private fun FujiMusicApp(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .navigationBarsPadding()
-                .padding(bottom = if (showNowPlaying) 104.dp else 24.dp, start = 20.dp, end = 20.dp)
+                .padding(
+                    bottom = when {
+                        showNowPlaying -> 104.dp
+                        uiState.currentTrack != null -> 96.dp
+                        else -> 24.dp
+                    },
+                    start = 20.dp,
+                    end = 20.dp
+                )
         ) { data ->
             Snackbar(
                 snackbarData = data,

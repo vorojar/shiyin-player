@@ -3,6 +3,7 @@ package com.fujimusic.player.ui.screens
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -58,10 +59,13 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -88,6 +92,7 @@ import com.fujimusic.player.ui.components.GlassCircleButton
 import com.fujimusic.player.ui.components.PlayingEqualizerIndicator
 import com.fujimusic.player.ui.components.TrackArtwork
 import com.fujimusic.player.ui.components.formatDuration
+import com.fujimusic.player.ui.components.rememberReduceMotion
 import com.fujimusic.player.ui.theme.FujiColors
 import com.fujimusic.player.viewmodel.PlayerUiState
 
@@ -111,6 +116,7 @@ fun LibraryScreen(
     onToggleLockScreen: (Boolean) -> Unit,
     onOpenLockPermissions: () -> Unit,
     onOpenNowPlaying: () -> Unit,
+    onTogglePlayPause: () -> Unit,
     onClearLibrary: () -> Unit
 ) {
     val haptic = LocalHapticFeedback.current
@@ -424,6 +430,22 @@ fun LibraryScreen(
                         )
                     }
                 }
+            }
+
+            // Minimalist bottom current/last-played bar: artwork + title/artist + single Play/Pause button
+            uiState.currentTrack?.let { current ->
+                MiniNowPlayingBar(
+                    track = current,
+                    isPlaying = uiState.isPlaying,
+                    onBarClick = {
+                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        onOpenNowPlaying()
+                    },
+                    onPlayPauseClick = {
+                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        onTogglePlayPause()
+                    }
+                )
             }
         }
     }
@@ -1094,6 +1116,100 @@ private fun EmptyLibraryView(
                     }
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun MiniNowPlayingBar(
+    track: Track,
+    isPlaying: Boolean,
+    onBarClick: () -> Unit,
+    onPlayPauseClick: () -> Unit
+) {
+    val reduceMotion = rememberReduceMotion()
+    var rotationDegrees by remember(track.id) { mutableFloatStateOf(0f) }
+
+    LaunchedEffect(isPlaying, reduceMotion, track.id) {
+        if (!isPlaying || reduceMotion) return@LaunchedEffect
+        var lastFrameNanos = withFrameNanos { it }
+        while (true) {
+            val nowNanos = withFrameNanos { it }
+            val dtSec = ((nowNanos - lastFrameNanos) / 1_000_000_000f).coerceIn(0f, 0.1f)
+            lastFrameNanos = nowNanos
+            rotationDegrees = (rotationDegrees + dtSec * (360f / 22f)) % 360f
+        }
+    }
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 20.dp, vertical = 10.dp)
+            .clip(RoundedCornerShape(22.dp))
+            .background(FujiColors.SurfaceElevated)
+            .border(1.dp, Color.White.copy(alpha = 0.06f), RoundedCornerShape(22.dp))
+            .clickable(onClick = onBarClick)
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Box(
+            modifier = Modifier
+                .requiredSize(44.dp)
+                .graphicsLayer { rotationZ = rotationDegrees },
+            contentAlignment = Alignment.Center
+        ) {
+            TrackArtwork(
+                track = track,
+                size = 44.dp,
+                shape = CircleShape,
+                initialFontSize = 17.sp
+            )
+            Box(
+                modifier = Modifier
+                    .size(7.dp)
+                    .clip(CircleShape)
+                    .background(FujiColors.NightBase)
+            )
+        }
+
+        Spacer(modifier = Modifier.width(12.dp))
+
+        Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(2.dp)
+        ) {
+            Text(
+                text = track.title,
+                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+                color = FujiColors.Cream,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            Text(
+                text = track.artist,
+                style = MaterialTheme.typography.labelMedium,
+                color = FujiColors.Lavender,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+
+        Spacer(modifier = Modifier.width(12.dp))
+
+        Box(
+            modifier = Modifier
+                .requiredSize(42.dp)
+                .clip(CircleShape)
+                .background(FujiColors.Peach)
+                .clickable(onClick = onPlayPauseClick),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = if (isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                contentDescription = if (isPlaying) "暂停" else "播放",
+                tint = FujiColors.NightBase,
+                modifier = Modifier.size(21.dp)
+            )
         }
     }
 }
