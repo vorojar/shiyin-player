@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 760" width="380" height="760">
+  <defs>
+    <radialGradient id="ambientHalo" cx="50%" cy="38%" r="52%">
+      <stop offset="0%" stop-color="#353E24" stop-opacity="0.58"/>
+      <stop offset="55%" stop-color="#17191F" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#0A0B0E" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="discGrad" cx="35%" cy="30%" r="72%">
+      <stop offset="0%" stop-color="#2A2D35"/>
+      <stop offset="40%" stop-color="#14161B"/>
+      <stop offset="100%" stop-color="#07080A"/>
+    </radialGradient>
+    <linearGradient id="albumGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3E5868"/>
+      <stop offset="100%" stop-color="#1C2733"/>
+    </linearGradient>
+    <linearGradient id="armGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6F8FB"/>
+      <stop offset="55%" stop-color="#B6BCC7"/>
+      <stop offset="100%" stop-color="#7D8492"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Phone Bezel -->
+  <rect x="6" y="6" width="368" height="748" rx="44" fill="#181A20" stroke="#2D313B" stroke-width="2"/>
+  <rect x="16" y="16" width="348" height="728" rx="36" fill="#0A0B0E"/>
+  <rect x="16" y="16" width="348" height="520" rx="36" fill="url(#ambientHalo)"/>
+
+  <!-- Status Bar -->
+  <text x="42" y="44" fill="#FFFFFF" font-family="-apple-system, sans-serif" font-size="13" font-weight="600">22:34</text>
+  <rect x="306" y="34" width="24" height="12" rx="3.5" fill="none" stroke="#8E929E" stroke-width="1.2"/>
+  <rect x="308.5" y="36.5" width="16" height="7" rx="1.5" fill="#D5EC52"/>
+
+  <!-- Minimalist Top Bar (No redundant "正在播放") + Active Sleep Timer Pill -->
+  <g transform="translate(32, 68)">
+    <circle cx="20" cy="20" r="20" fill="#181A21"/>
+    <path d="M23 14 l-6 6 6 6" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Subtle Sleep Timer Pill -->
+    <rect x="108" y="6" width="100" height="28" rx="14" fill="#181A21" stroke="#292D36" stroke-width="1"/>
+    <circle cx="123" cy="20" r="3.5" fill="#D5EC52"/>
+    <text x="162" y="24" text-anchor="middle" fill="#D5EC52" font-family="-apple-system, sans-serif" font-size="12" font-weight="500">定时 28:15</text>
+
+    <circle cx="296" cy="20" r="20" fill="#181A21"/>
+    <path d="M296 27.5 C296 27.5 288 22.5 288 17.5 C288 14.8 290.2 13 292.6 13 C294.2 13 295.4 13.8 296 15 C296.6 13.8 297.8 13 299.4 13 C301.8 13 304 14.8 304 17.5 C304 22.5 296 27.5 296 27.5 Z" fill="#D5EC52"/>
+  </g>
+
+  <!-- Vinyl Record + Top-Mounted Curved J-Tonearm -->
+  <g transform="translate(190, 296)">
+    <!-- Disc -->
+    <circle cx="0" cy="0" r="126" fill="url(#discGrad)" stroke="#262933" stroke-width="1.2"/>
+    <g fill="none" stroke="#FFFFFF" stroke-opacity="0.075" stroke-width="0.9">
+      <circle cx="0" cy="0" r="115"/>
+      <circle cx="0" cy="0" r="105"/>
+      <circle cx="0" cy="0" r="95"/>
+      <circle cx="0" cy="0" r="85"/>
+      <circle cx="0" cy="0" r="75"/>
+    </g>
+    <!-- Center Album Art -->
+    <circle cx="0" cy="0" r="62" fill="url(#albumGrad)"/>
+    <text x="0" y="10" text-anchor="middle" fill="#E9EEF5" font-family="-apple-system, sans-serif" font-size="26" font-weight="600">R</text>
+    <circle cx="0" cy="0" r="9" fill="#0A0B0E"/>
+  </g>
+
+  <!-- Concentric Top Pivot & Curved Tonearm -->
+  <g transform="translate(190, 146)">
+    <circle cx="0" cy="0" r="14" fill="#1C1F27" stroke="#363B48" stroke-width="1.2"/>
+    <circle cx="0" cy="0" r="7.5" fill="#D4D8E2"/>
+    <circle cx="0" cy="0" r="3" fill="#0A0B0E"/>
+    <path d="M 5 7 C 44 36, 86 72, 97 114 C 102 132, 95 148, 82 160" fill="none" stroke="url(#armGrad)" stroke-width="5.2" stroke-linecap="round"/>
+    <g transform="translate(80, 162) rotate(42)">
+      <rect x="-6.5" y="-9" width="13" height="20" rx="3" fill="#E6E9F0"/>
+      <rect x="-3" y="10" width="6" height="4" rx="1.5" fill="#D5EC52"/>
+    </g>
+  </g>
+
+  <!-- Track Title & Artist -->
+  <text x="190" y="476" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="22" font-weight="700">River Flows in You</text>
+  <text x="190" y="502" text-anchor="middle" fill="#8E929E" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="14">Yiruma · First Love</text>
+
+  <!-- Subtle Lyric Preview Line -->
+  <text x="190" y="538" text-anchor="middle" fill="#C7CBD6" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="13" opacity="0.72">轻触唱片可切换全屏同步歌词</text>
+
+  <!-- 3dp Hairline Acid-Lime Progress Scrubber -->
+  <g transform="translate(36, 578)">
+    <rect x="0" y="0" width="308" height="3" rx="1.5" fill="#262933"/>
+    <rect x="0" y="0" width="194" height="3" rx="1.5" fill="#D5EC52"/>
+    <circle cx="194" cy="1.5" r="9" fill="#D5EC52" fill-opacity="0.22"/>
+    <circle cx="194" cy="1.5" r="5.5" fill="#D5EC52"/>
+    <text x="0" y="24" fill="#8E929E" font-family="-apple-system, sans-serif" font-size="11.5">02:14</text>
+    <text x="308" y="24" text-anchor="end" fill="#8E929E" font-family="-apple-system, sans-serif" font-size="11.5">-01:21</text>
+  </g>
+
+  <!-- Playback Controls -->
+  <g transform="translate(36, 636)">
+    <!-- Loop Icon -->
+    <path d="M12 22 h14 l-3 -3 M26 28 h-14 l3 3" fill="none" stroke="#8E929E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Previous -->
+    <circle cx="88" cy="25" r="22" fill="#181A21"/>
+    <rect x="81" y="18" width="2.4" height="14" rx="1" fill="#FFFFFF"/>
+    <polygon points="94,18 94,32 84,25" fill="#FFFFFF"/>
+
+    <!-- Center Play/Pause Acid-Lime Button -->
+    <circle cx="154" cy="25" r="31" fill="#D5EC52"/>
+    <rect x="146" y="14" width="5.5" height="22" rx="2.5" fill="#0A0B0E"/>
+    <rect x="156.5" y="14" width="5.5" height="22" rx="2.5" fill="#0A0B0E"/>
+
+    <!-- Next -->
+    <circle cx="220" cy="25" r="22" fill="#181A21"/>
+    <polygon points="214,18 214,32 224,25" fill="#FFFFFF"/>
+    <rect x="225" y="18" width="2.4" height="14" rx="1" fill="#FFFFFF"/>
+
+    <!-- Queue / Sleep Timer Menu -->
+    <g stroke="#8E929E" stroke-width="1.8" stroke-linecap="round">
+      <line x1="276" y1="19" x2="292" y2="19"/>
+      <line x1="276" y1="25" x2="292" y2="25"/>
+      <line x1="276" y1="31" x2="286" y2="31"/>
+    </g>
+  </g>
+
+  <!-- Home Indicator -->
+  <rect x="136" y="726" width="108" height="4.5" rx="2.25" fill="#444854"/>
+</svg>

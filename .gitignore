@@ -1,0 +1,24 @@
+# Gradle & Android build outputs
+.gradle/
+.kotlin/
+build/
+app/build/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Local configuration & IDE
+local.properties
+.idea/
+*.iml
+.cxx/
+captures/
+.externalNativeBuild/
+
+# macOS & OS files
+.DS_Store
+Thumbs.db
+
+# Local publish helper
+publish_to_github.sh

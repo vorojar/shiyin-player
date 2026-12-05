@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 760" width="380" height="760">
+  <defs>
+    <linearGradient id="card1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#354656"/><stop offset="100%" stop-color="#1B232D"/>
+    </linearGradient>
+    <linearGradient id="card2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4A5536"/><stop offset="100%" stop-color="#1F2418"/>
+    </linearGradient>
+    <linearGradient id="card3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#584238"/><stop offset="100%" stop-color="#261D19"/>
+    </linearGradient>
+    <linearGradient id="card4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3D3856"/><stop offset="100%" stop-color="#1B1929"/>
+    </linearGradient>
+    <linearGradient id="card5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2D4A47"/><stop offset="100%" stop-color="#162524"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Phone Bezel -->
+  <rect x="6" y="6" width="368" height="748" rx="44" fill="#181A20" stroke="#2D313B" stroke-width="2"/>
+  <rect x="16" y="16" width="348" height="728" rx="36" fill="#0A0B0E"/>
+
+  <!-- Status Bar -->
+  <text x="42" y="44" fill="#FFFFFF" font-family="-apple-system, sans-serif" font-size="13" font-weight="600">22:30</text>
+  <rect x="306" y="34" width="24" height="12" rx="3.5" fill="none" stroke="#8E929E" stroke-width="1.2"/>
+  <rect x="308.5" y="36.5" width="16" height="7" rx="1.5" fill="#D5EC52"/>
+
+  <!-- Top Bar: + | 拾音 + EQ | Search + More -->
+  <g transform="translate(32, 68)">
+    <!-- Left + -->
+    <circle cx="20" cy="20" r="20" fill="#181A21"/>
+    <path d="M20 13 v14 M13 20 h14" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Center Title + Live Equalizer -->
+    <text x="148" y="26" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="20" font-weight="600">拾音</text>
+    <g transform="translate(178, 12)" fill="#D5EC52">
+      <rect x="0" y="6" width="2.8" height="10" rx="1.4"/>
+      <rect x="5" y="1" width="2.8" height="15" rx="1.4"/>
+      <rect x="10" y="4" width="2.8" height="12" rx="1.4"/>
+    </g>
+
+    <!-- Right Search + More -->
+    <circle cx="250" cy="20" r="20" fill="#181A21"/>
+    <circle cx="248.5" cy="18.5" r="5.5" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+    <line x1="252.8" y1="22.8" x2="256.5" y2="26.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+
+    <circle cx="296" cy="20" r="20" fill="#181A21"/>
+    <circle cx="289" cy="20" r="1.8" fill="#FFFFFF"/>
+    <circle cx="296" cy="20" r="1.8" fill="#FFFFFF"/>
+    <circle cx="303" cy="20" r="1.8" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Filter Pills -->
+  <g transform="translate(32, 128)" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="13">
+    <rect x="0" y="0" width="66" height="34" rx="17" fill="#D5EC52"/>
+    <text x="33" y="22" text-anchor="middle" fill="#0A0B0E" font-weight="600">全部</text>
+
+    <rect x="76" y="0" width="66" height="34" rx="17" fill="#181A21"/>
+    <text x="109" y="22" text-anchor="middle" fill="#8E929E">收藏</text>
+
+    <rect x="152" y="0" width="76" height="34" rx="17" fill="#181A21"/>
+    <text x="190" y="22" text-anchor="middle" fill="#8E929E">文件夹</text>
+
+    <rect x="238" y="0" width="78" height="34" rx="17" fill="#181A21"/>
+    <text x="277" y="22" text-anchor="middle" fill="#8E929E">按歌名</text>
+  </g>
+
+  <!-- Active Playing Track Row -->
+  <g transform="translate(26, 186)">
+    <rect x="0" y="0" width="328" height="68" rx="16" fill="#171920"/>
+    <rect x="10" y="8" width="52" height="52" rx="12" fill="url(#card1)"/>
+    <rect x="10" y="8" width="52" height="52" rx="12" fill="#000000" fill-opacity="0.38"/>
+    <g transform="translate(29, 26)" fill="#D5EC52">
+      <rect x="0" y="6" width="3" height="10" rx="1.5"/>
+      <rect x="5.5" y="1" width="3" height="15" rx="1.5"/>
+      <rect x="11" y="4" width="3" height="12" rx="1.5"/>
+    </g>
+    <text x="74" y="30" fill="#D5EC52" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="15" font-weight="600">River Flows in You</text>
+    <text x="74" y="50" fill="#8E929E" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="12">Yiruma  •  03:35  •  播放中</text>
+    <circle cx="296" cy="34" r="19" fill="#D5EC52"/>
+    <rect x="291" y="27" width="3.5" height="14" rx="1.5" fill="#0A0B0E"/>
+    <rect x="297.5" y="27" width="3.5" height="14" rx="1.5" fill="#0A0B0E"/>
+  </g>
+
+  <!-- Track Row 2 -->
+  <g transform="translate(32, 272)">
+    <rect x="0" y="0" width="52" height="52" rx="12" fill="url(#card2)"/>
+    <text x="26" y="33" text-anchor="middle" fill="#D5EC52" font-family="-apple-system, sans-serif" font-size="20" font-weight="600">S</text>
+    <text x="66" y="22" fill="#FFFFFF" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="15" font-weight="600">Summer</text>
+    <text x="66" y="42" fill="#8E929E" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="12">久石让  •  02:52</text>
+    <circle cx="290" cy="26" r="19" fill="#181A21"/>
+    <polygon points="287,19 287,33 298,26" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Track Row 3 -->
+  <g transform="translate(32, 344)">
+    <rect x="0" y="0" width="52" height="52" rx="12" fill="url(#card3)"/>
+    <text x="26" y="33" text-anchor="middle" fill="#F2D7B6" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="19" font-weight="600">晴</text>
+    <text x="66" y="22" fill="#FFFFFF" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="15" font-weight="600">晴天</text>
+    <text x="66" y="42" fill="#8E929E" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="12">周杰伦  •  05:18</text>
+    <circle cx="290" cy="26" r="19" fill="#181A21"/>
+    <polygon points="287,19 287,33 298,26" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Track Row 4 -->
+  <g transform="translate(32, 416)">
+    <rect x="0" y="0" width="52" height="52" rx="12" fill="url(#card4)"/>
+    <text x="26" y="33" text-anchor="middle" fill="#D4C7F7" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="19" font-weight="600">班</text>
+    <text x="66" y="22" fill="#FFFFFF" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="15" font-weight="600">班得瑞睡眠轻音乐合集</text>
+    <text x="66" y="42" fill="#8E929E" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="12">Bandari  •  39:09</text>
+    <circle cx="290" cy="26" r="19" fill="#181A21"/>
+    <polygon points="287,19 287,33 298,26" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Track Row 5 -->
+  <g transform="translate(32, 488)">
+    <rect x="0" y="0" width="52" height="52" rx="12" fill="url(#card5)"/>
+    <text x="26" y="33" text-anchor="middle" fill="#A6E3DC" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="19" font-weight="600">雨</text>
+    <text x="66" y="22" fill="#FFFFFF" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="15" font-weight="600">雨声白噪音 ASMR</text>
+    <text x="66" y="42" fill="#8E929E" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="12">自然白噪音  •  61:38</text>
+    <circle cx="290" cy="26" r="19" fill="#181A21"/>
+    <polygon points="287,19 287,33 298,26" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Track Row 6 -->
+  <g transform="translate(32, 560)">
+    <rect x="0" y="0" width="52" height="52" rx="12" fill="url(#card1)"/>
+    <text x="26" y="33" text-anchor="middle" fill="#B6D3F2" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="19" font-weight="600">江</text>
+    <text x="66" y="22" fill="#FFFFFF" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="15" font-weight="600">江南</text>
+    <text x="66" y="42" fill="#8E929E" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="12">林俊杰  •  04:24</text>
+    <circle cx="290" cy="26" r="19" fill="#181A21"/>
+    <polygon points="287,19 287,33 298,26" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Bottom Home Indicator -->
+  <rect x="136" y="726" width="108" height="4.5" rx="2.25" fill="#444854"/>
+</svg>
