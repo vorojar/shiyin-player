@@ -1,6 +1,7 @@
 package com.fujimusic.player
 
 import android.app.KeyguardManager
+import android.app.NotificationManager
 import android.content.BroadcastReceiver
 import android.content.ComponentName
 import android.content.Context
@@ -149,6 +150,8 @@ class LockScreenActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         isVisible = true
+        getSystemService(NotificationManager::class.java)
+            ?.cancel(PlaybackService.LOCK_SCREEN_NOTIF_ID)
         val km = getSystemService(KeyguardManager::class.java)
         if (km != null && !km.isKeyguardLocked) {
             finish()
