@@ -10,6 +10,7 @@ import android.content.IntentFilter
 import android.graphics.BitmapFactory
 import android.os.Build
 import android.os.Bundle
+import android.util.Log
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
@@ -150,12 +151,9 @@ class LockScreenActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         isVisible = true
+        Log.i("ShiyinLock", "LockScreenActivity onResume")
         getSystemService(NotificationManager::class.java)
             ?.cancel(PlaybackService.LOCK_SCREEN_NOTIF_ID)
-        val km = getSystemService(KeyguardManager::class.java)
-        if (km != null && !km.isKeyguardLocked) {
-            finish()
-        }
     }
 
     override fun onPause() {

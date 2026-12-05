@@ -10,6 +10,7 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.os.Build
 import android.provider.Settings
+import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import androidx.media3.common.AudioAttributes
@@ -66,8 +67,11 @@ class PlaybackService : MediaSessionService() {
         val receiver = object : BroadcastReceiver() {
             override fun onReceive(context: Context?, intent: Intent?) {
                 val action = intent?.action ?: return
-                val activePlayer = mediaSession?.player ?: return
-                if (!activePlayer.isPlaying || !repository.isLockScreenEnabled()) return
+                val activePlayer = mediaSession?.player
+                val isPlaying = activePlayer?.isPlaying == true
+                val enabled = repository.isLockScreenEnabled()
+                Log.i("ShiyinLock", "onReceive action=$action playing=$isPlaying enabled=$enabled visible=${LockScreenActivity.isVisible}")
+                if (!isPlaying || !enabled) return
 
                 when (action) {
                     Intent.ACTION_SCREEN_OFF -> {
